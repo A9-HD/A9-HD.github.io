@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const notes = await getCollection("library");
+const byTopic = new Map<string, typeof notes>();
+for (const n of notes) {
+  for (const t of n.data.topics) {
+    byTopic.set(t, [...(byTopic.get(t) ?? []), n]);
+  }
+}
+const topics = [...byTopic.keys()].sort();
+---
+
+<Base title="Library">
+  <h1>Library</h1>
+  {topics.map((t) => (
+    <section>
+      <h2>{t}</h2>
+      <ul>
+        {byTopic.get(t)!.map((n) => (
+          <li><a href={`/library/${n.id}/`}>{n.data.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

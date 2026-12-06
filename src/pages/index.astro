@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const projects = await getCollection("projects");
+const featured = projects.filter((p) => p.data.featured).slice(0, 3);
+const doing = projects.filter((p) => p.data.status === "in-progress");
+---
+
+<Base title="Home">
+  <h1>Your Name</h1>
+  <p>A short line about who you are and what you build. Replace this text.</p>
+
+  <h2>Featured</h2>
+  {featured.length === 0 && <p>Nothing featured yet.</p>}
+  <ul>
+    {featured.map((p) => (
+      <li><a href={`/projects/${p.id}/`}>{p.data.title}</a></li>
+    ))}
+  </ul>
+
+  <h2>What I'm working on now</h2>
+  {doing.length === 0 && <p>Nothing in progress.</p>}
+  <ul>
+    {doing.map((p) => (
+      <li><a href={`/projects/${p.id}/`}>{p.data.title}</a></li>
+    ))}
+  </ul>
+</Base>

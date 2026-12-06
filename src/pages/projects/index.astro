@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const projects = await getCollection("projects");
+const groups = [
+  { kind: "build", label: "Builds" },
+  { kind: "guide-project", label: "Guide projects" },
+  { kind: "retrospective", label: "Retrospectives" },
+];
+---
+
+<Base title="Projects">
+  <h1>Projects</h1>
+  {groups.map((g) => {
+    const items = projects.filter((p) => p.data.kind === g.kind);
+    return (
+      items.length > 0 && (
+        <section>
+          <h2>{g.label}</h2>
+          <ul>
+            {items.map((p) => (
+              <li>
+                <a href={`/projects/${p.id}/`}>{p.data.title}</a>
+                <span class="meta"> ({p.data.status})</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    );
+  })}
+</Base>
